@@ -3,3 +3,9 @@
 Here we will put stuff and try to set up a structure of a wiki
 
 The wiki is written in Markdown. For more information see [basic writing and formatting](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax). 
+
+
+## Wiki content
+
+This gives an overview of the pages of the wiki
+1. [Programming](full-URL-of-wiki-page)
