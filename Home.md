@@ -8,4 +8,4 @@ The wiki is written in Markdown. For more information see [basic writing and for
 ## Wiki content
 
 This gives an overview of the pages of the wiki
-1. [Programming](full-URL-of-wiki-page)
+1. [Programming](https://github.com/Ivanderkelen/wiki_tryout/wiki/Programming)
