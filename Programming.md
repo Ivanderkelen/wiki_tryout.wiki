@@ -4,7 +4,7 @@
 
 * Datacamp (some basic courses are for free) [Learn R, Python & Data Science Online | DataCamp](https://www.datacamp.com/)
 
-## Useful python packages
+## Useful python packages for working with climate and geospatial data
 
 * **xarray** - analysing netCDF files (N-labeled arrays and datasets): here is the [documentation](https://docs.xarray.dev/en/stable/index.html) and here a [tutorial](https://tutorial.xarray.dev/intro.html)
  
