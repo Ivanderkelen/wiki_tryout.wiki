@@ -18,6 +18,6 @@
 
 ## Python Integrated Development Environment (IDE)
 
-* Python on Piz Daint: [Python (cscs.ch)](https://user.cscs.ch/tools/interactive/python/)
+Python on Piz Daint: [Python (cscs.ch)](https://user.cscs.ch/tools/interactive/python/)
 
-* JupyterLab on Piz Daint: [JupyterLab (cscs.ch)](https://user.cscs.ch/tools/interactive/jupyterlab/)
+JupyterLab on Piz Daint: [JupyterLab (cscs.ch)](https://user.cscs.ch/tools/interactive/jupyterlab/)
