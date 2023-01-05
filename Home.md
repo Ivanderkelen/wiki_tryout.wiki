@@ -10,3 +10,4 @@ This gives an overview of the pages of the wiki
 1. [Programming](https://github.com/Ivanderkelen/wiki_tryout/wiki/Programming)
 2. [Git](https://github.com/Ivanderkelen/wiki_tryout/wiki/Git)
 3. [HPC](https://github.com/Ivanderkelen/wiki_tryout/wiki/HPC)
+4. [CLM mini tutorial](https://github.com/Ivanderkelen/wiki_tryout/wiki/CLM-mini-tutorial)
