@@ -1,0 +1,134 @@
+# Running CLM on Piz daint: a mini tutorial
+
+## Intro
+The Community Land Model (CLM) is the land module of the Community Earth System Model (CESM) and is maintained at NCAR. 
+CLM is embedded within Community Terrestrial Systems model, and maintained in the same github repository.
+
+More information and some usefull links: 
+- [CESM2 Community Land Model - homepage](https://www.cesm.ucar.edu/models/clm)
+- [Latest Community Terrestrial Systems Model Tutorial resources](https://www2.cesm.ucar.edu/events/2022/ctsm-tutorial/)
+- [CTSM github repository](https://github.com/ESCOMP/CTSM)
+- [CTSM user guide and technical description](https://escomp.github.io/ctsm-docs/versions/master/html/index.html)
+
+##  One-time setup
+
+### 1. Getting the machine settings 
+
+Copy the .cime folder in your $HOME. This provides the configuration files for our machine (pizdaint), compilers (gnu, gnu-oasis) and batch system (slurm) and is originally cloned from from https://github.com/pesieber/.cime. 
+
+`cp -r /users/ivanderk/.cime $HOME`
+
+### 2. Creating a base directory for CCLM2 and clone CLM
+
+In the CCLM the code base of CLM will reside, next to COSMO and OASIS. In the scripts, this is the $CCLM2ROOT directory.
+
+`mkdir $HOME/CCLM2/`
+`cd CCLM2   `
+
+In this directory, clone the CLM source code. (the CLM base directory will be $CLMROOT)
+
+`git clone -b release-clm5.0 https://github.com/pesieber/CTSM.git clm5.0`
+
+Note: here we use the clone of Petra Sieber, as she is testing out the coupling with COSMO. The only difference to the NCAR repo is the addition of the jobscript. For more info see [her wiki](https://github.com/pesieber/CTSM/wiki/CCLM2-on-Piz-Daint)
+
+Navigate into the clm5 directory and checkout the externals (this goes looking for the other modules of the models and fetches their latest versions)
+
+`cd clm5.0`
+
+`./manage_externals/checkout_externals`
+
+The last set-up step is to copy the inputdata needed by CLM on your $SCRATCH directory. This is necessary as the CSCS systems prevent reading/writing on the projects folder. 
+To not overload the login node, we submit the rsync statement to the xfer queue using the following script: 
+
+`sbatch transfer_clm_inputdata.sh`
+
+## Step-by-step guide on running CLM
+
+To understand how the model works, where options are altered etc, it is advised to go through a manual case creation, setup, compiling and building of the model. 
+
+### **1. Creating a case** 
+
+From the clm5.0 source code, go to the *cime/scripts* directory: 
+
+`cd /cime/scripts/`
+
+Invoke the create a newcase-script
+
+`./create_newcase --case $SCRATCH/CCLM2_cases/testcase --res hcru_hcru --compset I2000Clm50SpGs --mach pizdaint --proj sm62 --compiler gnu --driver mct --run-unsupported`
+
+
+### **2. Setting up a case** 
+
+Go to the cases directory and view the different files in your newly created case
+
+`cd $SCRATCH/CCLM2_cases/testcase`    
+
+In the .xml files, the settings to the case are done. 
+
+First, change the directory structure for consistency to Petra's setup (change where model is build and run)
+(by defaut, RUNDIR is $SCRATCH/$CASENAME/run)
+
+`./xmlchange RUNDIR="$SCRATCH/CCLM2_cases/testcase/run"`
+
+`./xmlchange EXEROOT="$SCRATCH/CCLM2_cases/testcase/bld"`
+
+Then, point the code to the input data
+
+`./xmlchange DIN_LOC_ROOT="$SCRATCH/CCLM2_inputdata/cesm_inputdata"`
+`./xmlchange DIN_LOC_ROOT_CLMFORC="$SCRATCH/CCLM2_inputdata/cesm_inputdata/atm/datm7"`
+
+and the mapping files for the global case 
+
+`./xmlchange LND2ROF_FMAPNAME="$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/mapping/map_360x720_nomask_to_0.5x0.5_nomask_aave_da_c130103.nc"`
+
+`./xmlchange ROF2LND_FMAPNAME="$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/mapping/map_0.5x0.5_nomask_to_360x720_nomask_aave_da_c120830.nc"`
+
+
+Then, invoke case.setup to create the namelist files
+
+`./case.setup`
+
+
+### **3. Building the case**
+
+Before building the case, we will do some more basic model modifications
+
+First, turn of the short term archiver:
+
+`./xmlchange DOUT_S=FALSE`
+
+Then, alter the stop option and number of stops to 1 month. For now, we will run 1 year.
+
+`./xmlchange STOP_OPTION=nyears`
+
+`./xmlchange STOP_N=1`
+
+Next, open the *user_nl_clm* namelist./case file and add the following line pointing to the surface dataset:
+
+`fsurdat = "$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/surfdata/surfdata_360x720cru_16pfts_simyr2000_c170428.nc"`
+
+Finally, build the case
+
+`./case.build`
+
+
+### **4. Running the case**
+
+To check how the run will look like issue
+
+`./preview_run`
+
+Finally, submit the case and check wether it is running in the queue
+
+`./case.submit`
+
+
+### **5. Inspecting the output**
+
+
+## Running CLM using a script 
+
+All these steps and settings can also be done in one compile-and-run script. 
+
+See the script at `$HOME/CCLM2/clm5.0/compile_clm.sh` for more details. 
+Here the different options for running on a European and South American domain are included. 
