@@ -16,31 +16,40 @@ More information and some usefull links:
 
 Copy the .cime folder in your $HOME. This provides the configuration files for our machine (pizdaint), compilers (gnu, gnu-oasis) and batch system (slurm) and is originally cloned from from https://github.com/pesieber/.cime. 
 
-`cp -r /users/ivanderk/.cime $HOME`
+```
+cp -r /users/ivanderk/.cime $HOME
+```
 
 ### 2. Creating a base directory for CCLM2 and clone CLM
 
 In the CCLM the code base of CLM will reside, next to COSMO and OASIS. In the scripts, this is the $CCLM2ROOT directory.
 
-`mkdir $HOME/CCLM2/`
-`cd CCLM2   `
+```
+mkdir $HOME/CCLM2/
+cd CCLM2   
+```
 
 In this directory, clone the CLM source code. (the CLM base directory will be $CLMROOT)
 
-`git clone -b release-clm5.0 https://github.com/pesieber/CTSM.git clm5.0`
+```
+git clone -b release-clm5.0 https://github.com/pesieber/CTSM.git clm5.0
+```
 
 Note: here we use the clone of Petra Sieber, as she is testing out the coupling with COSMO. The only difference to the NCAR repo is the addition of the jobscript. For more info see [her wiki](https://github.com/pesieber/CTSM/wiki/CCLM2-on-Piz-Daint)
 
 Navigate into the clm5 directory and checkout the externals (this goes looking for the other modules of the models and fetches their latest versions)
 
-`cd clm5.0`
-
-`./manage_externals/checkout_externals`
+```
+cd clm5.0
+./manage_externals/checkout_externals
+```
 
 The last set-up step is to copy the inputdata needed by CLM on your $SCRATCH directory. This is necessary as the CSCS systems prevent reading/writing on the projects folder. 
 To not overload the login node, we submit the rsync statement to the xfer queue using the following script: 
 
-`sbatch transfer_clm_inputdata.sh`
+```
+sbatch transfer_clm_inputdata.sh
+```
 
 ## Step-by-step guide on running CLM
 
@@ -50,90 +59,109 @@ To understand how the model works, where options are altered etc, it is advised 
 
 From the clm5.0 source code, go to the *cime/scripts* directory: 
 
-`cd /cime/scripts/`
+```
+cd /cime/scripts/
+```
 
 Invoke the create a newcase-script
 
-`./create_newcase --case $SCRATCH/CCLM2_cases/testcase --res hcru_hcru --compset I2000Clm50SpGs --mach pizdaint --proj sm62 --compiler gnu --driver mct --run-unsupported`
+```
+./create_newcase --case $SCRATCH/CCLM2_cases/testcase --res hcru_hcru --compset I2000Clm50SpGs --mach pizdaint --proj sm62 --compiler gnu --driver mct --run-unsupported
+```
 
 
 ### **2. Setting up a case** 
 
 Go to the cases directory and view the different files in your newly created case
 
-`cd $SCRATCH/CCLM2_cases/testcase`    
+```
+cd $SCRATCH/CCLM2_cases/testcase
+```    
 
 In the .xml files, the settings to the case are done. 
 
 First, change the directory structure for consistency to Petra's setup (change where model is build and run)
 (by defaut, RUNDIR is $SCRATCH/$CASENAME/run)
 
-`./xmlchange RUNDIR="$SCRATCH/CCLM2_cases/testcase/run"`
-
-`./xmlchange EXEROOT="$SCRATCH/CCLM2_cases/testcase/bld"`
+```
+./xmlchange RUNDIR="$SCRATCH/CCLM2_cases/testcase/run"
+./xmlchange EXEROOT="$SCRATCH/CCLM2_cases/testcase/bld"
+```
 
 Then, point the code to the input data
 
-`./xmlchange DIN_LOC_ROOT="$SCRATCH/CCLM2_inputdata/cesm_inputdata"`
-`./xmlchange DIN_LOC_ROOT_CLMFORC="$SCRATCH/CCLM2_inputdata/cesm_inputdata/atm/datm7"`
+```
+./xmlchange DIN_LOC_ROOT="$SCRATCH/CCLM2_inputdata/cesm_inputdata"
+./xmlchange DIN_LOC_ROOT_CLMFORC="$SCRATCH/CCLM2_inputdata/cesm_inputdata/atm/datm7"
+```
 
 and the mapping files for the global case 
 
-`./xmlchange LND2ROF_FMAPNAME="$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/mapping/map_360x720_nomask_to_0.5x0.5_nomask_aave_da_c130103.nc"`
-
-`./xmlchange ROF2LND_FMAPNAME="$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/mapping/map_0.5x0.5_nomask_to_360x720_nomask_aave_da_c120830.nc"`
+```
+./xmlchange LND2ROF_FMAPNAME="$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/mapping/map_360x720_nomask_to_0.5x0.5_nomask_aave_da_c130103.nc"
+./xmlchange ROF2LND_FMAPNAME="$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/mapping/map_0.5x0.5_nomask_to_360x720_nomask_aave_da_c120830.nc"
+```
 
 Next, we need to alter the pes setup (these changes are done in the *env_mach_pes.xml* file)
-
-`./xmlchange COST_PES=288`
-`./xmlchange NTASKS_CPL=-24`
-`./xmlchange NTASKS_ATM=-24`
-`./xmlchange NTASKS_OCN=-24`
-`./xmlchange NTASKS_WAV=-24`
-`./xmlchange NTASKS_GLC=-24`
-`./xmlchange NTASKS_ICE=-24`
-`./xmlchange NTASKS_ROF=-24`
-`./xmlchange NTASKS_LND=-24`
+```
+./xmlchange COST_PES=288
+./xmlchange NTASKS_CPL=-24
+./xmlchange NTASKS_ATM=-24
+./xmlchange NTASKS_OCN=-24
+./xmlchange NTASKS_WAV=-24
+./xmlchange NTASKS_GLC=-24
+./xmlchange NTASKS_ICE=-24
+./xmlchange NTASKS_ROF=-24
+./xmlchange NTASKS_LND=-24
+```
 
 Then, invoke case.setup to create the namelist files
-
-`./case.setup`
-
+```
+./case.setup
+```
 
 ### **3. Building the case**
 
 Before building the case, we will do some more basic model modifications
 
 First, turn of the short term archiver:
-
-`./xmlchange DOUT_S=FALSE`
+```
+./xmlchange DOUT_S=FALSE
+```
 
 Then, alter the stop option and number of stops to 1 month. For now, we will run 1 year. Also alter the walltime.
 
-`./xmlchange STOP_OPTION=nyears`
-
-`./xmlchange STOP_N=1`
-
-`./xmlchange JOB_WALLCLOCK_TIME=01:00:00`
+```
+./xmlchange STOP_OPTION=nyears
+./xmlchange STOP_N=1
+./xmlchange JOB_WALLCLOCK_TIME=01:00:00
+```
 
 Next, open the *user_nl_clm* namelist./case file and add the following line pointing to the surface dataset:
 
-`fsurdat = "$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/surfdata/surfdata_360x720cru_16pfts_simyr2000_c170428.nc"`
+```
+fsurdat = "$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/surfdata/surfdata_360x720cru_16pfts_simyr2000_c170428.nc"
+```
 
 Finally, build the case
 
-`./case.build`
+```
+./case.build
+```
 
 
 ### **4. Running the case**
 
 To check how the run will look like issue
-
-`./preview_run`
+```
+./preview_run
+```
 
 Finally, submit the case and check wether it is running in the queue
 
-`./case.submit`
+```
+./case.submit
+```
 
 
 ### **5. Inspecting the output**
