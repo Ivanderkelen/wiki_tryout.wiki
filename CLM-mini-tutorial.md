@@ -83,6 +83,17 @@ and the mapping files for the global case
 
 `./xmlchange ROF2LND_FMAPNAME="$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/mapping/map_0.5x0.5_nomask_to_360x720_nomask_aave_da_c120830.nc"`
 
+Next, we need to alter the pes setup (these changes are done in the *env_mach_pes.xml* file)
+
+`./xmlchange COST_PES=288`
+`./xmlchange NTASKS_CPL=-24`
+`./xmlchange NTASKS_ATM=-24`
+`./xmlchange NTASKS_OCN=-24`
+`./xmlchange NTASKS_WAV=-24`
+`./xmlchange NTASKS_GLC=-24`
+`./xmlchange NTASKS_ICE=-24`
+`./xmlchange NTASKS_ROF=-24`
+`./xmlchange NTASKS_LND=-24`
 
 Then, invoke case.setup to create the namelist files
 
