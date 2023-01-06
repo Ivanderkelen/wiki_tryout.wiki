@@ -97,11 +97,13 @@ First, turn of the short term archiver:
 
 `./xmlchange DOUT_S=FALSE`
 
-Then, alter the stop option and number of stops to 1 month. For now, we will run 1 year.
+Then, alter the stop option and number of stops to 1 month. For now, we will run 1 year. Also alter the walltime.
 
 `./xmlchange STOP_OPTION=nyears`
 
 `./xmlchange STOP_N=1`
+
+`./xmlchange JOB_WALLCLOCK_TIME=01:00:00`
 
 Next, open the *user_nl_clm* namelist./case file and add the following line pointing to the surface dataset:
 
