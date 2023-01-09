@@ -35,7 +35,7 @@ In this directory, clone the CLM source code. (the CLM base directory will be $C
 git clone -b release-clm5.0 https://github.com/pesieber/CTSM.git clm5.0
 ```
 
-Note: here we use the clone of Petra Sieber, as she is testing out the coupling with COSMO. The only difference to the NCAR repo is the addition of the jobscript. For more info see [her wiki](https://github.com/pesieber/CTSM/wiki/CCLM2-on-Piz-Daint)
+Note: here we use the [clone](https://github.com/pesieber/CTSM/tree/release-clm5.0) of Petra Sieber, as she is testing out the coupling with COSMO. The only difference to the NCAR repo is the addition of the jobscript. For more info see [her wiki](https://github.com/pesieber/CTSM/wiki/CCLM2-on-Piz-Daint)
 
 Navigate into the clm5 directory and checkout the externals (this goes looking for the other modules of the models and fetches their latest versions)
 
@@ -193,5 +193,5 @@ Now, the analysis fun can start!
 
 All these steps and settings can also be done in one compile-and-run script. 
 
-See the script at `$HOME/CCLM2/clm5.0/compile_clm.sh` for more details. 
+See the script at `$HOME/CCLM2/clm5.0/compile_clm.sh` for more details. For the online version, click here [compile_clm.sh](https://github.com/pesieber/CTSM/blob/release-clm5.0/compile_cclm2.sh).
 Here the different options for running on a European and South American domain are included. 
