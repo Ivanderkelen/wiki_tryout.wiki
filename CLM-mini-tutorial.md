@@ -4,7 +4,7 @@
 The Community Land Model (CLM) is the land module of the Community Earth System Model (CESM) and is maintained at NCAR. 
 CLM is embedded within Community Terrestrial Systems model, and maintained in the same github repository.
 
-More information and some usefull links: 
+More information and some useful links: 
 - [CESM2 Community Land Model - homepage](https://www.cesm.ucar.edu/models/clm)
 - [Latest Community Terrestrial Systems Model Tutorial resources](https://www2.cesm.ucar.edu/events/2022/ctsm-tutorial/)
 - [CTSM github repository](https://github.com/ESCOMP/CTSM)
@@ -69,6 +69,9 @@ Invoke the create a newcase-script
 ./create_newcase --case $SCRATCH/CCLM2_cases/testcase --res hcru_hcru --compset I2000Clm50SpGs --mach pizdaint --proj sm62 --compiler gnu --driver mct --run-unsupported
 ```
 
+Here we create a 0.5° global case, using CLM version 5.0 in land-only mode (data atmosphere, indicated by the 'I'), with the climatology of the year 2000, using satellite phenology and a sub glacier component. A list with all available component sets can be found [here](https://www2.cesm.ucar.edu/models/cesm2/config/compsets.html).
+
+All available, supported resolutions can be found [here](https://www2.cesm.ucar.edu/models/cesm2/config/grids.html), it is however possible to add new, user defined resolutions by creating mapping, domain and surface data files. 
 
 ### **2. Setting up a case** 
 
@@ -102,10 +105,6 @@ and the mapping files for the global case
 ./xmlchange ROF2LND_FMAPNAME="$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/mapping/map_0.5x0.5_nomask_to_360x720_nomask_aave_da_c120830.nc"
 ```
 
-We also turn off the short term archiver, then the output is not moved to the output directory, but remains in the run directory for closer inspection. 
-```
-./xmlchange DOUT_S=FALSE
-```
 Next, we need to alter the pes setup (these changes are done in the *env_mach_pes.xml* file)
 ```
 ./xmlchange COST_PES=288
@@ -128,7 +127,7 @@ Then, invoke case.setup to create the namelist files
 
 Before building the case, we will do some more basic model modifications
 
-First, turn of the short term archiver:
+First, turn of the short term archiver. This makes the output is not moved to the output directory, but remains in the run directory for closer inspection. 
 ```
 ./xmlchange DOUT_S=FALSE
 ```
@@ -146,6 +145,8 @@ Next, open the *user_nl_clm* namelist./case file and add the following line poin
 ```
 fsurdat = "$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/surfdata/surfdata_360x720cru_16pfts_simyr2000_c170428.nc"
 ```
+
+In the namelists other options, like frequency, time interval and output fields are defined. The full list of parameters and their available options can be found [here](https://www2.cesm.ucar.edu/models/cesm2/settings/current/clm5_0_nml.html).
 
 Finally, build the case
 
@@ -170,6 +171,23 @@ Finally, submit the case and check wether it is running in the queue
 
 ### **5. Inspecting the output**
 
+
+To inspect output with ncview, you need to have the ncview module loaded. Note that for compiling and running the model, you cannot have these modules loaded, so opening a second window in MobaXTerm to connect to daint might be advisable. 
+
+```
+module load daint-gpu
+module load ncview
+```
+
+Move to the run directory, and inspect output from the land model.  
+
+```
+cd run/
+ncview testcase.clm2.h0.0001-01.nc
+```
+The files we produced in our testrun are monthly written output for one year, while CLM runs at 30 min time resolution. 
+
+Now, the analysis fun can start! 
 
 ## Running CLM using a script 
 
