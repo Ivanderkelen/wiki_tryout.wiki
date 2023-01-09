@@ -102,6 +102,10 @@ and the mapping files for the global case
 ./xmlchange ROF2LND_FMAPNAME="$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/mapping/map_0.5x0.5_nomask_to_360x720_nomask_aave_da_c120830.nc"
 ```
 
+We also turn off the short term archiver, then the output is not moved to the output directory, but remains in the run directory for closer inspection. 
+```
+./xmlchange DOUT_S=FALSE
+```
 Next, we need to alter the pes setup (these changes are done in the *env_mach_pes.xml* file)
 ```
 ./xmlchange COST_PES=288
