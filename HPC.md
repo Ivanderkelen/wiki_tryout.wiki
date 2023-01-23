@@ -77,4 +77,4 @@ replacing <GEOS_ROOT> with the path you got from previous command
 `kernel-create -n t-cartopy-kernel`
 
 
-For more information you can check [here](https://user.cscs.ch/tools/interactive/jupyterlab/#creating-jupyter-kernels-for-python)
+For more information you can check [here](https://user.cscs.ch/tools/interactive/jupyterlab/#creating-jupyter-kernels-for-python) and for questions, contact gabriel.hes@univ-tlse3.fr
