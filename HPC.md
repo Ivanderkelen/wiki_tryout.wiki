@@ -33,7 +33,8 @@ module load daint-mc spack-config
 mkdir test-cartopy && cd test-cartopy
 ```
 
-# create a file you call spack.yaml file with the following content: 
+Create a file you call spack.yaml file with the following content: 
+
 ```
 # spack.yaml
 spack:
