@@ -28,9 +28,9 @@ source ~/spack/share/spack/setup-env.sh
 # load daint-{mc,gpu} and its related spack-config module
 module load daint-mc spack-config
 
-# create a folder to work in`
+# create a folder to work in
 
-mkdir test-cartopy && cd test-cartopy`
+mkdir test-cartopy && cd test-cartopy
 
 # create/move in this directory the spack.yaml file above
 spack -e . install
