@@ -31,6 +31,26 @@ module load daint-mc spack-config
 # create a folder to work in
 
 mkdir test-cartopy && cd test-cartopy
+```
+
+# create a file you call spack.yaml file with the following content: 
+```
+# spack.yaml
+spack:
+  specs: [python, geos]
+  view: true
+  concretizer:
+    unify: true
+  modules:
+    prefix_inspections:
+      lib64: [LD_LIBRARY_PATH]
+  packages:
+    python:
+      require: '@3.8:'
+```
+
+
+```
 
 # create/move in this directory the spack.yaml file above
 spack -e . install
