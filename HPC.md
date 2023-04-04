@@ -87,6 +87,7 @@ replacing <GEOS_ROOT> with the path you got from previous command
 **3. Linking your spack environment (supporting cartopy) to JupyterLab kernel**
 
 ```
+module load jupyter-utils
 pip install ipykernel
 kernel-create -n t-cartopy-kernel
 ```
