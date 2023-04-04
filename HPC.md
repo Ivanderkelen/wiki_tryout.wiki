@@ -54,6 +54,7 @@ spack:
 ```
 
 # create/move in this directory the spack.yaml file above
+spack -e . concretize -f
 spack -e . install
 spack env activate .
 
