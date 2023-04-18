@@ -6,7 +6,7 @@ The wiki is written in Markdown. For more information see [basic writing and for
 💡 When you create a new page, use the Markdown [TEMPLATE]() and don't forget to update the relevant content table manually! 
 When adding a section to a page, update the contents on top of the table. 
 
-Let this be a beautifully growing information-tree 🌱  
+> Let this be a beautifully growing information-tree 🌱  
 
 
 # Wiki content
