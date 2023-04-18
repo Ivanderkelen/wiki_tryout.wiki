@@ -16,3 +16,4 @@ This gives an overview of the pages of the wiki
 3. [CSCS](https://github.com/Ivanderkelen/wiki_tryout/wiki/CSCS)
 5. [UBELIX](https://github.com/Ivanderkelen/wiki_tryout/wiki/UBELIX)
 4. [CLM mini tutorial](https://github.com/Ivanderkelen/wiki_tryout/wiki/CLM-mini-tutorial)
+4. [Affiliations](https://github.com/Ivanderkelen/wiki_tryout/wiki/Affiliations)
