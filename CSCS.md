@@ -1,4 +1,9 @@
-Hardware, software and more general info related to CSCS.
+Hardware, software and more general info related to CSCS and the Piz Daint cluster. 
+
+Some useful links: 
+* [CSCS Home page](https://www.cscs.ch/)
+* [CSCS User Portal](https://user.cscs.ch/)
+* [CSCS Service desk](https://jira.cscs.ch/plugins/servlet/desk)
 
 # Contents
 
