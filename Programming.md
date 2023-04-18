@@ -27,7 +27,7 @@ Python on Piz Daint: [Python (cscs.ch)](https://user.cscs.ch/tools/interactive/p
 
 JupyterLab on Piz Daint: [JupyterLab (cscs.ch)](https://user.cscs.ch/tools/interactive/jupyterlab/)
 
-# Singularity: 
+# Singularity
 
 Build a singularity container: 
 
