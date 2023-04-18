@@ -15,7 +15,7 @@ In particular:
 
 One solution is to use spack to build what you need for using cartopy.  
 
-**1. Getting spack**
+## 1. Getting spack
 
 ```
 cd ~
@@ -23,7 +23,7 @@ git clone -c feature.manyFiles=true https://github.com/spack/spack.git
 source ~/spack/share/spack/setup-env.sh
 ```
 
-**2. Intalling cartopy**
+## 2. Installing cartopy
 
 
 ```
@@ -87,7 +87,7 @@ Open **$HOME/.local/share/jupyter/kernels/<kernel-name>/laucher** and add
 replacing <GEOS_ROOT> with the path you got from previous command
 
 
-**3. Linking your spack environment (supporting cartopy) to JupyterLab kernel**
+## 3. Linking your spack environment (supporting cartopy) to JupyterLab kernel
 
 ```
 module load jupyter-utils
