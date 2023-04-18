@@ -1,3 +1,13 @@
+## Contents
+
+1. [General Linux](#Linux)
+
+2. [UBELIX](#UBELIX)
+
+3. [CSCS](#CSCS)
+* [Using cartopy with CSCS](##Using cartopy with CSCS)
+* [Using Spack package manager on CSCS](##Using Spack package manager on CSCS)
+
 # General Linux
 
 # UBELIX
@@ -96,7 +106,7 @@ kernel-create -n t-cartopy-kernel
 
 For more information you can check [here](https://user.cscs.ch/tools/interactive/jupyterlab/#creating-jupyter-kernels-for-python) and for questions, contact gabriel.hes@univ-tlse3.fr
 
-# The use of spack on CSCS
+## Using Spack package manager on CSCS
 
 Spack is a package manager to compile and install packages onto CSCS. It offers the option to install and maintain packages within environments as well. 
 
