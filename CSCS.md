@@ -265,4 +265,4 @@ Finally, you can find the ESMF Makefile inside:
 /project/s1207/ivanderk/spack-install/cray-cnl7-haswell/gcc-9.3.0/esmf-8.4.1-eo3pwtgzowju7lb7qivljepov63hsvyt/lib/esmf.m
 ```
 
-Have some spa(r)cklying-fun! ✨ 
+Have some spa(r)ck-ling fun! ✨ 
