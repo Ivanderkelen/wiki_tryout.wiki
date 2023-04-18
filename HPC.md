@@ -5,7 +5,7 @@
 2. [UBELIX](#UBELIX)
 
 3. [CSCS](#CSCS)
-    - [Using cartopy with CSCS](#Cartopy)
+    - [Using cartopy with CSCS](##Cartopy)
     - [Using Spack package manager on CSCS](##Spack)
 
 
