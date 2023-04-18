@@ -1,4 +1,4 @@
-Hardware, software and more general info related to CSCS and the Piz Daint cluster. 
+Here you'll find info related to CSCS and the Piz Daint cluster. 
 
 Some useful links: 
 * [CSCS Home page](https://www.cscs.ch/)
