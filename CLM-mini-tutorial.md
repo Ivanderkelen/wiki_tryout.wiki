@@ -195,3 +195,7 @@ All these steps and settings can also be done in one compile-and-run script.
 
 See the script at `$HOME/CCLM2/clm5.0/compile_clm.sh` for more details. For the online version, click here [compile_clm.sh](https://github.com/pesieber/CTSM/blob/release-clm5.0/compile_cclm2.sh).
 Here the different options for running on a European and South American domain are included. 
+
+## Tips
+
+Good resource for postprocessing scripts: https://github.com/NCAR/ctsm_python_gallery/tree/master
