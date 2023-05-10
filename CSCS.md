@@ -7,8 +7,20 @@ Some useful links:
 
 # Contents
 
+1. [using multifactor authentication](#MFA)
 1. [Using Cartopy on Jupyterhub](#Cartopy)
 1. [Using Spack on Jupyterhub](#Spack)
+
+# MFA
+using multifactor authentication
+
+Instructions: 
+https://user.cscs.ch/access/auth/mfa/
+
+For Merel execution of the bash script to generate the key didn't work yet (Permission denied) 10.05.2023, I followed the Web-based SSH key service access, which worked
+
+To be able to add the key to the SSH agent, I first had to activate the ssh agent (not mentioned in the cscs instructions), which I did with: 
+eval 'ssh-agent -s'
 
 # Cartopy
 Using cartopy with CSCS
