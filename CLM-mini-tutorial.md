@@ -143,7 +143,7 @@ Then, alter the stop option and number of stops to 1 month. For now, we will run
 Next, open the *user_nl_clm* namelist file and add the following line pointing to the surface dataset:
 
 ```
-fsurdat="$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/surfdata/surfdata_360x720cru_16pfts_simyr2000_c170428.nc"
+fsurdat = "$SCRATCH/CCLM2_inputdata/CCLM2_EUR_inputdata/surfdata/surfdata_360x720cru_16pfts_simyr2000_c170428.nc"
 ```
 
 In the namelists other options, like frequency, time interval and output fields are defined. The full list of parameters and their available options can be found [here](https://www2.cesm.ucar.edu/models/cesm2/settings/current/clm5_0_nml.html).
