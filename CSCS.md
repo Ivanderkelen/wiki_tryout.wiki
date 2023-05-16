@@ -105,7 +105,7 @@ If you get the following error `ImportError: libgeos_c.so.1: cannot open shared 
 spack location -i geos  #get the root location of geos and add it to the launcher file of the kernel
 ```
 Once you got this information, you can customise your launcher file.
-Open the launcher file of your specific kernel  `$HOME/.local/share/jupyter/kernels/**kernel-name**/laucher` and add
+Open the launcher file of your specific kernel  `$HOME/.local/share/jupyter/kernels/kernel-name/laucher` and add
 **export LD_LIBRARY_PATH=<GEOS_ROOT>/lib64:$LD_LIBRARY_PATH**
 replacing <GEOS_ROOT> with the path you got from previous command
 
