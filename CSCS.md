@@ -10,7 +10,7 @@ Some useful links:
 1. [using multifactor authentication](#MFA)
 1. [Using Cartopy on Jupyterhub](#Cartopy)
 1. [Using Spack on CSCS](#Spack)
-1. [Installing a Python environment for Jupyterhub using Spack](#Python environment)
+1. [Installing a Python environment for Jupyterhub using Spack](#Python_environment)
 
 # MFA
 using multifactor authentication
@@ -292,4 +292,4 @@ Finally, you can find the ESMF Makefile inside:
 Have some spa(r)ck-ling fun! ✨ 
 
 
-# Python environment
+# Python_environment
