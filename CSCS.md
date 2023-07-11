@@ -9,7 +9,7 @@ Some useful links:
 
 1. [using multifactor authentication](#MFA)
 1. [Using Cartopy on Jupyterhub](#Cartopy)
-1. [Using Spack on Jupyterhub](#Spack)
+1. [Using Spack on CSCS](#Spack)
 
 # MFA
 using multifactor authentication
