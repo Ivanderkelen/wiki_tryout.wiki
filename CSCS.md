@@ -10,7 +10,7 @@ Some useful links:
 1. [using multifactor authentication](#MFA)
 1. [Using Cartopy on Jupyterhub](#Cartopy)
 1. [Using Spack on CSCS](#Spack)
-1. [Installing a python environment for Jupyterhub using Spack](#Pythonenvironment)
+1. [Installing a Python environment for Jupyterhub using Spack](#Pythonenvironment)
 
 # MFA
 using multifactor authentication
