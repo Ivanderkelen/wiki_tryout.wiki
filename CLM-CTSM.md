@@ -217,7 +217,7 @@ How to set this up on Piz Daint is described [here](#postprocessing-the-ctsm_pyt
 
 NCAR has a [repository](https://github.com/NCAR/ctsm_python_gallery) where sample workflows and scripts are collected to analyse ctsm model output. There are a lot of handy functions which make your life with CTSM output a lot easier. 
 
-To install and use this repository, you need a working python environment set up as described in [#Python_environment](#Python_environment).
+To install and use this repository, you need a working python environment set up as described in [Using Python environment for JupyterHub on Daint](#using-python-environments-for-jupyterhub-on-daint).
 
 First, clone the repository containing the package:
 ```
