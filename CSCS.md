@@ -9,7 +9,7 @@ Some useful links:
 
 1. [Using Multifactor Authentication (MFA)](#MFA)
 1. [Using Spack on Daint](#using-spack-on-daint)
-1. [Installing a Python environment for Jupyterhub using Spack](#Python_environment)
+1. [Using Python environment for JupyterHub on Daint](#using-python-environments-for-jupyterhub-on-daint)
 
 # MFA
 Using multifactor authentication
@@ -172,7 +172,7 @@ If all goes to plan, this will install netcdf and its dependencies in the locati
 
 Have some spa(r)ck-ling fun! ✨ 
 
-# Using Python environment for JupyterHub on Daint
+# Using Python environments for JupyterHub on Daint
 
 In the following steps, a python environment will be installed. This is usefull to self-install python packages (eg cartopy), for using python on daint. This can with plan python scripts or interactive with the [JupyterHub](https://jupyter.cscs.ch/). 
 
