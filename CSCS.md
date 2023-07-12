@@ -8,7 +8,7 @@ Some useful links:
 # Contents
 
 1. [Using Multifactor Authentication (MFA)](#MFA)
-1. [Using Spack on CSCS](#Spack)
+1. [Using Spack on Daint](#using-spack-on-daint)
 1. [Installing a Python environment for Jupyterhub using Spack](#Python_environment)
 
 # MFA
@@ -28,7 +28,7 @@ To be able to add the key to the SSH agent, I first had to activate the ssh agen
 eval `ssh-agent -s`
 ```
 
-# Installing Spack on Daint
+# Using Spack on Daint
 Using Spack package manager on Piz Daint
 
 Spack is a package manager to compile and install packages onto CSCS. It offers the option to install and maintain packages within environments as well. 
@@ -172,7 +172,7 @@ If all goes to plan, this will install netcdf and its dependencies in the locati
 
 Have some spa(r)ck-ling fun! ✨ 
 
-# Setting up Python environments and JupyterHub kernels on Piz Daint
+# Setting up a Python environment and JupyterHub kernel on Daint
 
 In the following steps, a python environment will be installed. This is usefull to self-install python packages (eg cartopy), for using python on daint. This can with plan python scripts or interactive with the [JupyterHub](https://jupyter.cscs.ch/). 
 
