@@ -9,7 +9,7 @@ More information and some useful links:
 
 # Contents
 
-1. [A mini tutorial to run CLM5.0 on Piz Daint](#A mini tutorial to run CLM5.0 on Piz daint)
+1. [A mini tutorial to run CLM5.0 on Piz Daint](#A)
 1. [# Installing and running CTSM with the NUOCP driver (requires ESMF installation)](#Installing)
 
 
