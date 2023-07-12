@@ -8,7 +8,6 @@ Some useful links:
 # Contents
 
 1. [using multifactor authentication](#MFA)
-1. [Using Cartopy on Jupyterhub](#Cartopy)
 1. [Using Spack on CSCS](#Spack)
 1. [Installing a Python environment for Jupyterhub using Spack](#Python_environment)
 
@@ -211,5 +210,87 @@ Finally, you can find the ESMF Makefile inside:
 
 Have some spa(r)ck-ling fun! ✨ 
 
-
 # Python_environment
+
+In the following steps, a python environment will be installed. This is usefull to self-install python packages (eg cartopy), for using python on daint. This can with plan python scripts or interactive with the [JupyterHub](https://jupyter.cscs.ch/). 
+
+For the installation the Spack package manager is used. If not yet installed, follow the one-time setup described [above](#Spack). 
+
+In this example, we will create an enviroment in which all necessary packages to analyse CTSM/CLM output will be installed. 
+
+## 1. Creating a spack environment
+
+load daint-{mc,gpu} and its related spack-config module
+```
+module load daint-mc spack-config
+```
+Create a folder to work in
+
+```
+mkdir env_ctsm_py
+cd env_ctsm_py
+```
+
+Create a file called `spack.yaml` with the following content: 
+```
+# spack.yaml
+spack:
+  specs: [python, geos]
+  view: true
+  concretizer:
+    unify: true
+  modules:
+    prefix_inspections:
+      lib64: [LD_LIBRARY_PATH]
+  packages:
+    python:
+      require: '@3.8:'
+```
+The geos package is necessary for caropty to work. 
+
+Install and activate the spack environment using the spack.yaml file (spack recognizes this file automatically). Note that the installation itself can take a couple of minutes. 
+
+```
+spack -e . concretize -f
+spack -e . install
+spack env activate .
+```
+
+Create the python environment and activate it
+```
+python -m venv env_ctsm_py
+source env_ctsm_py/bin/activate
+```
+
+Install the Python packages you need using pip. Here you can add whatever modules you'll need. Below you find a list of modules that are frequently used when analysing netcdfs
+
+```
+pip install cartopy
+pip install xarray
+pip install geos
+pip install geopandas
+pip install dask
+pip install regionmask
+pip install scipy
+pip install cf_units
+```
+
+Finally, the spack environment (supporting the python environment) will be linked to JupyterLab kernel
+
+```
+module load jupyter-utils
+pip install ipykernel
+kernel-create -n env_ctsm_py
+```
+
+If you get the following error `ImportError: libgeos_c.so.1: cannot open shared object file: No such file or directory` when loading cartopy while the spack environment is active, you might need to specify the geos root path in the launcher file as follows: 
+
+```
+spack location -i geos  #get the root location of geos and add it to the launcher file of the kernel
+```
+Once you got this information, you can customise your launcher file.
+Open the launcher file of your specific kernel  `$HOME/.local/share/jupyter/kernels/kernel-name/laucher` and add
+**export LD_LIBRARY_PATH=<GEOS_ROOT>/lib64:$LD_LIBRARY_PATH**
+replacing <GEOS_ROOT> with the path you got from previous command
+
+ :exclamation: **MAKE SURE TO ADD THIS VARIABLE ON TOP OF THE `launch` SCRIPT RIGHT BELOW THE *#!/usr/bin/env bash***. This will save you >3 hours.  :sweat:
