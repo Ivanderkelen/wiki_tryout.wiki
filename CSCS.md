@@ -28,19 +28,6 @@ To be able to add the key to the SSH agent, I first had to activate the ssh agen
 eval `ssh-agent -s`
 ```
 
-
-
-## 3. Linking your spack environment (supporting cartopy) to JupyterLab kernel
-
-```
-module load jupyter-utils
-pip install ipykernel
-kernel-create -n t-cartopy-kernel
-```
-
-
-For more information you can check [here](https://user.cscs.ch/tools/interactive/jupyterlab/#creating-jupyter-kernels-for-python) and for questions, contact gabriel.hes@univ-tlse3.fr
-
 # Spack
 Using Spack package manager on CSCS
 
