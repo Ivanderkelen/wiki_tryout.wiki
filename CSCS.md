@@ -7,7 +7,7 @@ Some useful links:
 
 # Contents
 
-1. [Using Multifactor Authentication](#MFA)
+1. [Using Multifactor Authentication (MFA)](#MFA)
 1. [Using Spack on CSCS](#Spack)
 1. [Installing a Python environment for Jupyterhub using Spack](#Python_environment)
 
