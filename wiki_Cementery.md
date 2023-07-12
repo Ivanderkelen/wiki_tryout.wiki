@@ -82,3 +82,13 @@ Once you got this information, you can customise your launcher file.
 Open the launcher file of your specific kernel  `$HOME/.local/share/jupyter/kernels/kernel-name/laucher` and add
 **export LD_LIBRARY_PATH=<GEOS_ROOT>/lib64:$LD_LIBRARY_PATH**
 replacing <GEOS_ROOT> with the path you got from previous command
+
+## 3. Linking your spack environment (supporting cartopy) to JupyterLab kernel
+
+```
+module load jupyter-utils
+pip install ipykernel
+kernel-create -n t-cartopy-kernel
+```
+
+For more information you can check [here](https://user.cscs.ch/tools/interactive/jupyterlab/#creating-jupyter-kernels-for-python) and for questions, contact gabriel.hes@univ-tlse3.fr
