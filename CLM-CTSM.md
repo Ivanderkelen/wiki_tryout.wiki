@@ -1,6 +1,3 @@
-# Running CLM on Piz daint: a mini tutorial
-
-## Intro
 The Community Land Model (CLM) is the land module of the Community Earth System Model (CESM) and is maintained at NCAR. 
 CLM is embedded within Community Terrestrial Systems model, and maintained in the same github repository.
 
@@ -9,6 +6,16 @@ More information and some useful links:
 - [Latest Community Terrestrial Systems Model Tutorial resources](https://www2.cesm.ucar.edu/events/2022/ctsm-tutorial/)
 - [CTSM github repository](https://github.com/ESCOMP/CTSM)
 - [CTSM user guide and technical description](https://escomp.github.io/ctsm-docs/versions/master/html/index.html)
+
+# Contents
+
+1. [A mini tutorial to run CLM5.0 on Piz Daint](#A mini tutorial to run CLM5.0 on Piz daint)
+1. [# Installing and running CTSM with the NUOCP driver (requires ESMF installation)](#Installing)
+
+
+#  A mini tutorial to run CLM5.0 on Piz Daint
+In this tutorial, you run a sandbox model of the CLM5.0 release version. This is a good start for learning the model. If you want to run newer (CTSM) versions, you need an ESMF installation, as this is required for its new NUOCP driver. The steps to obtain these are described (here)[].
+
 
 ##  One-time setup
 
