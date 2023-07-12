@@ -1,9 +1,8 @@
-# wiki Cementary
-Cementery for old wiki pages which are
+Cementery for old wiki pages and sections which are
 1. not relevant anymore
 1. replaced by a better, more consistent workflow
 
-## Cartopy - replaced by (setting up python environment on CSCS with Spack)[# Python_environment]
+# Cartopy - replaced by (setting up python environment on CSCS with Spack)[# Python_environment]
 Using cartopy with CSCS
 
 Cartopy python library has some requirements that has to be satisfied.
