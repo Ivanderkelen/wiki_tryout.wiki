@@ -10,9 +10,9 @@ More information and some useful links:
 # Contents
 
 1. [A mini tutorial to run CLM5.0 on Piz Daint](#a-mini-tutorial-to-run-clm50-on-piz-daint)
-1. [Installing and running CTSM with the NUOCP driver (requires ESMF installation)](#Installing)
+1. [Installing and running CTSM with the NUOCP driver](#installing-and-running-ctsm-with-the-nuocp-driver)
 1. [Postprocessing: the ctsm_python_gallery from NCAR on Piz Daint](#postprocessing-the-ctsm_python_gallery-from-ncar-on-piz-daint)
-
+1. [Template notebooks for postprocessing](#template-notebooks-for-postprocessing)
 
 #  A mini tutorial to run CLM5.0 on Piz Daint
 In this tutorial, you run a sandbox model of the CLM5.0 release version. This is a good start for learning the model. If you want to run newer (CTSM) versions, you need an ESMF installation, as this is required for its new NUOCP driver. The steps to obtain these are described (here)[].
