@@ -172,7 +172,7 @@ If all goes to plan, this will install netcdf and its dependencies in the locati
 
 Have some spa(r)ck-ling fun! ✨ 
 
-# Setting up a Python environment and JupyterHub kernel on Daint
+# Using Python environment for JupyterHub on Daint
 
 In the following steps, a python environment will be installed. This is usefull to self-install python packages (eg cartopy), for using python on daint. This can with plan python scripts or interactive with the [JupyterHub](https://jupyter.cscs.ch/). 
 
