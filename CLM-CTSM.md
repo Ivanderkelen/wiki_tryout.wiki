@@ -211,7 +211,7 @@ How to set this up on Piz Daint is described [here](#postprocessing-the-ctsm_pyt
 
 
 
-# Installing and running CTSM with the NUOCP driver (requires ESMF installation)
+# Installing and running CTSM with the NUOCP driver
 
 # Postprocessing: the ctsm_python_gallery from NCAR on Piz Daint
 
@@ -236,4 +236,6 @@ Now, the package can be used in your Jupyter notebooks.
 
 To do so, load the package by including `from ctsm_py.utils import *` at the top of your notebook
 
+# Template notebooks for postprocessing
+<COMING SOON... >
 
