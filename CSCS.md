@@ -178,9 +178,9 @@ In the following steps, a python environment will be installed. This is usefull 
 
 For the installation the Spack package manager is used. If not yet installed, follow the one-time setup described [above](#Spack). 
 
-In this example, we will create an enviroment in which all necessary packages to analyse CTSM/CLM output will be installed. 
+In this example, we will create an environment in which all necessary packages to analyse CTSM/CLM output will be installed. 
 
-## 1. Creating a spack environment
+First, we start by creating a spack environment.
 
 load daint-{mc,gpu} and its related spack-config module
 ```
