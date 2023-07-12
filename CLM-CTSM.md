@@ -232,6 +232,8 @@ Then, install the utilities:
 cd ctsm_py
 pip install -e .
 ```
-Now, the package can be used in your Jupyter notebooks. To do so, load the package by including `from ctsm_py.utils import *` at the top of your notebook
+Now, the package can be used in your Jupyter notebooks. 
+
+To do so, load the package by including `from ctsm_py.utils import *` at the top of your notebook
 
 
