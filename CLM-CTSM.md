@@ -11,7 +11,7 @@ More information and some useful links:
 
 1. [A mini tutorial to run CLM5.0 on Piz Daint](#a-mini-tutorial-to-run-clm50-on-piz-daint)
 1. [Installing and running CTSM with the NUOCP driver](#installing-and-running-ctsm-with-the-nuocp-driver)
-1. [Postprocessing: the ctsm_python_gallery from NCAR on Piz Daint](#postprocessing-the-ctsm_python_gallery-from-ncar-on-piz-daint)
+1. [The ctsm_python_gallery from NCAR on Daint](#the-ctsm_python_gallery-from-ncar-on-daint)
 1. [Template notebooks for postprocessing](#template-notebooks-for-postprocessing)
 
 #  A mini tutorial to run CLM5.0 on Piz Daint
@@ -213,7 +213,7 @@ How to set this up on Piz Daint is described [here](#postprocessing-the-ctsm_pyt
 
 # Installing and running CTSM with the NUOCP driver
 
-# Postprocessing: the ctsm_python_gallery from NCAR on Piz Daint
+# The ctsm_python_gallery from NCAR on Daint
 
 NCAR has a [repository](https://github.com/NCAR/ctsm_python_gallery) where sample workflows and scripts are collected to analyse ctsm model output. There are a lot of handy functions which make your life with CTSM output a lot easier. 
 
