@@ -213,6 +213,61 @@ How to set this up on Piz Daint is described [here](#postprocessing-the-ctsm_pyt
 
 # Installing and running CTSM with the NUOCP driver
 
+In the newer versions of CTSM (from ctsmXXX onwards), the MCT driver is replaced by NUOCP. This requires an ESMF installation. 
+
+Below, the steps to achieve this version are included. 
+
+ :exclamation: This is a working version, and the sequence of the steps is not tested in a clean environment. It is thus possible that you run into additional errors. 
+
+### 1. Installing ESMF
+ First, use [Spack](#Spack) to install ESMF. The CTSM requires at least ESM version 8.4.1 and later. If not yet done, Please follow the steps to install spack listed [here](#Spack) . 
+
+ ```
+module load daint-mc spack-config
+. spack/share/spack/setup-env.sh
+```
+
+Install all necessary packages for the `gcc-9.3.0` compiler. For PIO (parallelio), you need to build with a newer netcdf-c with respect to the one provided on PizDaint.
+
+```
+spack install parallelio%gcc@9.3.0 ^ netcdf-c@4.9
+spack install esmf@8.4.1%gcc@9.3.0 ~pnetcdf
+```
+
+Then, find the path where ESMF is installed by issuing 
+```
+spack location -i esmf
+```
+
+The resulting path should look like `/project/s1207/ivanderk/spack-install/cray-cnl7-haswell/gcc-9.3.0/esmf-8.4.1-4n356am7enhj6lwdzjbkzjzpbbu674ug/`. 
+Add the ESMF path into your .bashrc as follows: `export ESMF_PATH=<insert ESMF path>`, replacing the path by the output of the previous command.
+
+### 2. Cloning CTSM
+
+Here we start from Petra Siebers version, but you can also clone from the official CTSM repo. 
+
+```
+git clone git@github.com:pesieber/CTSM.git CTSM
+checkout master
+./manage_externals/checkout_externals
+```
+
+The checkout of the masterbranch is to obtain the latest version (and not the clm5.0-release, which still runs with the MCT driver)
+
+Then, you need to copy the compile and input data transfer scripts into the folder
+
+TO DO: ADD LINK TO SCRIPTS TO COPY!
+
+### 3. Steps that might be missing (to be tested)
+- Adding ESMF_path in .bashrc (used by .cime/config_machines.xml)
+- Adding the netcdf spack installation directories in the LD_LIBRARY_PATH environmental variable hardcoded in compile script OR .bashrc
+
+
+To do: 
+- [ ] clean up compile script 
+- [ ] finish input data transfer script
+
+
 # The ctsm_python_gallery from NCAR on Daint
 
 NCAR has a [repository](https://github.com/NCAR/ctsm_python_gallery) where sample workflows and scripts are collected to analyse ctsm model output. There are a lot of handy functions which make your life with CTSM output a lot easier. 
