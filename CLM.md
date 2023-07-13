@@ -237,5 +237,4 @@ Now, the package can be used in your Jupyter notebooks.
 To do so, load the package by including `from ctsm_py.utils import *` at the top of your notebook
 
 # Template notebooks for postprocessing
-**COMING SOON... **
-
+See [here](https://github.com/Ivanderkelen/wiki_tryout/blob/main/analysing_clm/template_analysing_CLM.ipynb) for a Jupyter notebook template for analysing CLM output.
