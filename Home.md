@@ -16,6 +16,6 @@ This gives an overview of the pages of the wiki
 2. [Git](https://github.com/Ivanderkelen/wiki_tryout/wiki/Git)
 3. [CSCS](https://github.com/Ivanderkelen/wiki_tryout/wiki/CSCS)
 5. [UBELIX](https://github.com/Ivanderkelen/wiki_tryout/wiki/UBELIX)
-6. [CLM mini tutorial](https://github.com/Ivanderkelen/wiki_tryout/wiki/CLM-mini-tutorial)
+6. [CLMl](https://github.com/Ivanderkelen/wiki_tryout/wiki/CLM)
 7. [Affiliations](https://github.com/Ivanderkelen/wiki_tryout/wiki/Affiliations)
 8. [Seminars, conferences and summerschools](https://github.com/Ivanderkelen/wiki_tryout/wiki/Seminars,-conferences-and-summerschools)
