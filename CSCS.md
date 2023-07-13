@@ -37,10 +37,6 @@ This page contains an overview of the most usefull commands when using spack on 
 
 For a more information, check the [Spack page of CSCS](https://user.cscs.ch/computing/compilation/spack/) and [official spack documentation](https://spack.readthedocs.io/en/latest/). 
 
-To add:
-
-- Info on how to build environments
-
 ## Installation and configuration (one time set-up)
 
 <aside>
