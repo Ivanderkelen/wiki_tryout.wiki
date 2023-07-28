@@ -230,7 +230,7 @@ module load daint-gpu spack-config
 Install all necessary packages for the `gcc-9.3.0` compiler. For PIO (parallelio), you need to build with a newer netcdf-c with respect to the one provided on PizDaint.
 
 ```
-spack install parallelio%gcc@9.3.0 ^ netcdf-c@4.9
+spack install parallelio@2.5.10%gcc@9.3.0 ^ netcdf-c@4.9
 spack install esmf@8.4.1%gcc@9.3.0 ~pnetcdf
 ```
 
