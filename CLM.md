@@ -247,7 +247,7 @@ Add the ESMF path into your .bashrc as follows: `export ESMF_PATH=<insert ESMF p
 Here we start from Petra Siebers version, but you can also clone from the official CTSM repo. 
 
 ```
-git clone git@github.com:pesieber/CTSM.git CTSM
+git clone git@github.com:ESCOMP/CTSM.git CTSM
 checkout master
 ./manage_externals/checkout_externals
 ```
