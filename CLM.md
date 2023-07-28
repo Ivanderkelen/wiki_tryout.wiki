@@ -220,7 +220,7 @@ Below, the steps to achieve this version are included.
  :exclamation: This is a working version, and the sequence of the steps is not tested in a clean environment. It is thus possible that you run into additional errors. 
 
 ### 1. Installing ESMF
- First, use [Spack](#Spack) to install ESMF. The CTSM requires at least ESM version 8.4.1 and later. If not yet done, Please follow the steps to install spack listed [here](#Spack) . 
+ First, use [Spack](https://github.com/Ivanderkelen/wiki_tryout/wiki/CSCS#using-spack-on-daint) to install ESMF. The CTSM requires at least ESM version 8.4.1 and later. If not yet done, Please follow the steps to install spack listed [here](https://github.com/Ivanderkelen/wiki_tryout/wiki/CSCS#using-spack-on-daint) . 
 
  ```
 module load daint-mc spack-config
