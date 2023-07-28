@@ -64,7 +64,7 @@ Add the following lines to the `config.yaml`  file. (create the file if it does 
 
 ```bash
 config:
-install_tree: /project/s1207/$USER/spack-install/
+   install_tree: /project/s1207/$USER/spack-install/
 ```
 
 Now, all spack packages will automaticall be installed under spack-install/ in your user directory on the project folder. 
