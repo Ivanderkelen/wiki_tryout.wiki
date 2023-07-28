@@ -223,7 +223,7 @@ Below, the steps to achieve this version are included.
  First, use [Spack](https://github.com/Ivanderkelen/wiki_tryout/wiki/CSCS#using-spack-on-daint) to install ESMF. The CTSM requires at least ESM version 8.4.1 and later. If not yet done, Please follow the steps to install spack listed [here](https://github.com/Ivanderkelen/wiki_tryout/wiki/CSCS#using-spack-on-daint) . 
 
  ```
-module load daint-mc spack-config
+module load daint-gpu spack-config
 . spack/share/spack/setup-env.sh
 ```
 
