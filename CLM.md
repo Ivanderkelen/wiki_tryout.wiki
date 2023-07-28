@@ -201,7 +201,7 @@ Now, the analysis fun can start!
 
 All these steps and settings can also be done in one compile-and-run script. 
 
-See the script at `$HOME/CCLM2/clm5.0/compile_clm.sh` for more details. For the online version, click here [compile_clm.sh](https://github.com/pesieber/CTSM/blob/release-clm5.0/compile_cclm2.sh).
+See the script at `$HOME/CCLM2/clm5.0/compile_clm.sh` for more details. For the online version, click here [compile_clm.sh](https://github.com/Ivanderkelen/wiki_tryout/blob/main/running_clm_helpscripts/compile_ctsm.sh).
 Here the different options for running on a European and South American domain are included. 
 
 ## Tips
@@ -212,6 +212,8 @@ How to set this up on Piz Daint is described [here](#postprocessing-the-ctsm_pyt
 
 
 # Installing and running CTSM with the NUOCP driver
+
+TO DO: also change PIO and pio version to 2.5.10 in the Externals.cfg! 
 
 In the newer versions of CTSM (from ctsmXXX onwards), the MCT driver is replaced by NUOCP. This requires an ESMF installation. 
 
