@@ -262,5 +262,5 @@ replacing <GEOS_ROOT> with the path you got from previous command
 
  :exclamation: **MAKE SURE TO ADD THIS VARIABLE ON TOP OF THE `launch` SCRIPT RIGHT BELOW THE *#!/usr/bin/env bash***. This will save you >3 hours.  :sweat:
 
-Launch  [JupyterHub](https://jupyter.cscs.ch/)
+Launch  [JupyterHub](https://jupyter.cscs.ch/), and select the kernel env_ctsm_py (top right corner)
  
