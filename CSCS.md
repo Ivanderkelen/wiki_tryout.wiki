@@ -250,13 +250,13 @@ pip install ipykernel
 kernel-create -n env_ctsm_py
 ```
 
-If you get the following error `ImportError: libgeos_c.so.1: cannot open shared object file: No such file or directory` when loading cartopy while the spack environment is active, you might need to specify the geos root path in the launcher file as follows: 
-
+💡If you get the following error `ImportError: libgeos_c.so.1: cannot open shared object file: No such file or directory` when loading cartopy while the spack environment is active, you might need to specify the geos root path in the launcher file as follows: 
 ```
 spack location -i geos  #get the root location of geos and add it to the launcher file of the kernel
 ```
+
 Once you got this information, you can customise your launcher file.
-Open the launcher file of your specific kernel  `$HOME/.local/share/jupyter/kernels/kernel-name/laucher` and add
+Open the launcher file of your specific kernel  `$HOME/.local/share/jupyter/kernels/<kernel-name>/launcher` (kernel-name=env_ctsm_py here) and add
 **export LD_LIBRARY_PATH=<GEOS_ROOT>/lib64:$LD_LIBRARY_PATH**
 replacing <GEOS_ROOT> with the path you got from previous command
 
