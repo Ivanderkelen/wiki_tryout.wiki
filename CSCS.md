@@ -261,3 +261,5 @@ Open the launcher file of your specific kernel  `$HOME/.local/share/jupyter/kern
 replacing <GEOS_ROOT> with the path you got from previous command
 
  :exclamation: **MAKE SURE TO ADD THIS VARIABLE ON TOP OF THE `launch` SCRIPT RIGHT BELOW THE *#!/usr/bin/env bash***. This will save you >3 hours.  :sweat:
+
+Launch JupiterHub: 
