@@ -25,10 +25,10 @@ Go into your .ssh directory and clone the sshservice-cli
 cd .ssh
 git clone https://github.com/eth-cscs/sshservice-cli.git
 chmod 700 -R sshservice-cli/
+. ~/.ssh/sshservice-cli/cscs-keygen.sh
 ```
 
 To be able to add the key to the SSH agent, I first had to activate the ssh agent (not mentioned in the cscs instructions), which I did with: 
-
 ```
 eval `ssh-agent -s`
 ```
