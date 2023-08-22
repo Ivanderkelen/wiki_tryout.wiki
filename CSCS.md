@@ -17,9 +17,10 @@ Using multifactor authentication
 Instructions: 
 https://user.cscs.ch/access/auth/mfa/
 
-<aside>
+
 💡 With Windows system, there are 2 ways to create the ssh keys: through the SSH service GUI, or through the command line: https://user.cscs.ch/access/auth/mfa/windows/
-The command line does not work, we recommend to install Windows Subsystem for Linux (WSL): Ubuntu. Request 'administrator access' to install Ubuntu, and to open 'Turn Windows features On Off' (activate Hyper-V, Virtual Machine Platform, Windows Subsystem for Linux)</aside>
+The command line does not work, we recommend to install Windows Subsystem for Linux (WSL): Ubuntu. Request 'administrator access' to install Ubuntu, and to open 'Turn Windows features On Off' (activate Hyper-V, Virtual Machine Platform, Windows Subsystem for Linux)
+
 
 
 
