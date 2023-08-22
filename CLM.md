@@ -250,6 +250,7 @@ Here we start from Petra Siebers version, but you can also clone from the offici
 
 ```
 git clone git@github.com:ESCOMP/CTSM.git CTSM (or git clone https://github.com/ESCOMP/CTSM.git CTSM)
+cd CTSM
 ./manage_externals/checkout_externals
 ```
 
