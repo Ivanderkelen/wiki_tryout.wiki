@@ -25,12 +25,18 @@ Go into your .ssh directory and clone the sshservice-cli
 cd .ssh
 git clone https://github.com/eth-cscs/sshservice-cli.git
 chmod 700 -R sshservice-cli/
+```
+The following steps need to be run every time you want to create a new ssh key (max 5 keys per day, but can run as many sessions as we'd like with one key). We recommend to add the following into your .bashrc (you can create aliases):
+```
 . ~/.ssh/sshservice-cli/cscs-keygen.sh
+eval `ssh-agent -s`
+ssh-add -t 1d ~/.ssh/cscs-key
 ```
 
-To be able to add the key to the SSH agent, I first had to activate the ssh agent (not mentioned in the cscs instructions), which I did with: 
+Then log onto ela, then daint;
 ```
-eval `ssh-agent -s`
+ssh -A -XY <CSCS username>@ela.cscs.ch
+ssh -XY daint
 ```
 
 # Using Spack on Daint
