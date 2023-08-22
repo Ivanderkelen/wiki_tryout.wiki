@@ -181,7 +181,7 @@ Have some spa(r)ck-ling fun! ✨
 
 In the following steps, a python environment will be installed. This is usefull to self-install python packages (eg cartopy), for using python on daint. This can with plan python scripts or interactive with the [JupyterHub](https://jupyter.cscs.ch/). 
 
-For the installation the Spack package manager is used. If not yet installed, follow the one-time setup described [above](#Spack). 
+For the installation, the Spack package manager is used. If not yet installed, follow the one-time setup described [above](#Spack). 
 
 In this example, we will create an environment in which all necessary packages to analyse CTSM/CLM output will be installed. 
 
@@ -190,9 +190,9 @@ First, we start by creating a spack environment.
 load daint-{mc,gpu} and its related spack-config module
 ```
 module load daint-mc spack-config
+. spack/share/spack/setup-env.sh
 ```
 Create a folder to work in
-
 ```
 mkdir env_ctsm_py
 cd env_ctsm_py
@@ -213,7 +213,7 @@ spack:
     python:
       require: '@3.8:'
 ```
-The geos package is necessary for caropty to work. 
+The geos package is necessary for cartopy to work. 
 
 Install and activate the spack environment using the spack.yaml file (spack recognizes this file automatically). Note that the installation itself can take a couple of minutes. 
 
