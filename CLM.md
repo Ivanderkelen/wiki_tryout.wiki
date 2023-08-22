@@ -15,6 +15,8 @@ More information and some useful links:
 1. [Template notebooks for postprocessing](#template-notebooks-for-postprocessing)
 
 #  A mini tutorial to run CLM5.0 on Piz Daint
+❗ Note that this is a tutorial of the OLD version of CLM.
+
 In this tutorial, you run a sandbox model of the CLM5.0 release version. This is a good start for learning the model. If you want to run newer (CTSM) versions, you need an ESMF installation, as this is required for its new NUOCP driver. The steps to obtain these are described (here)[].
 
 
@@ -213,13 +215,9 @@ How to set this up on Piz Daint is described [here](#postprocessing-the-ctsm_pyt
 
 # Installing and running CTSM with the NUOCP driver
 
-TO DO: also change PIO and pio version to 2.5.10 in the Externals.cfg! 
-
 In the newer versions of CTSM (from ctsmXXX onwards), the MCT driver is replaced by NUOCP. This requires an ESMF installation. 
 
 Below, the steps to achieve this version are included. 
-
- :exclamation: This is a working version, and the sequence of the steps is not tested in a clean environment. It is thus possible that you run into additional errors. 
 
 ### 1. Installing ESMF
  First, use [Spack](https://github.com/Ivanderkelen/wiki_tryout/wiki/CSCS#using-spack-on-daint) to install ESMF. The CTSM requires at least ESM version 8.4.1 and later. If not yet done, Please follow the steps to install spack listed [here](https://github.com/Ivanderkelen/wiki_tryout/wiki/CSCS#using-spack-on-daint) . 
