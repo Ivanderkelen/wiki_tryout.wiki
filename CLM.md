@@ -244,7 +244,8 @@ spack location -i esmf
 The resulting path should look like `/project/s1207/ivanderk/spack-install/cray-cnl7-haswell/gcc-9.3.0/esmf-8.4.1-4n356am7enhj6lwdzjbkzjzpbbu674ug/`. 
 Add the ESMF path into your .bashrc as follows: `export ESMF_PATH=<insert ESMF path>`, replacing the path by the output of the previous command.
 
-### 2. Cloning CTSM
+### 2. Cloning CTSM and one time setup
+
 
 Here we start from Petra Siebers version, but you can also clone from the official CTSM repo. 
 
@@ -256,19 +257,32 @@ cd CTSM
 
 The checkout of the masterbranch is to obtain the latest version (and not the clm5.0-release, which still runs with the MCT driver)
 
-Then, you need to copy the compile and input data transfer scripts into the folder
+Then, you need to clone the helper scripts from this repository and copy both the compile and input data transfer scripts into the CTSM folder. 
+```
+cd $HOME
+git clone https://github.com/Ivanderkelen/wiki_tryout.git
+cp wiki_tryout/running_clm_helpscripts/compile_ctsm.sh CTSM/compile_ctsm.sh
+cp wiki_tryout/running_clm_helpscripts/transfer_cesm_inputdata.sh CTSM/transfer_cesm_inputdata.sh
+```
 
-TO DO: ADD LINK TO SCRIPTS TO COPY!
-
-### 3. Steps that might be missing (to be tested)
-- Adding ESMF_path in .bashrc (used by .cime/config_machines.xml)
-- Adding the netcdf spack installation directories in the LD_LIBRARY_PATH environmental variable hardcoded in compile script OR .bashrc
 
 
-To do: 
-- [ ] clean up compile script 
-- [ ] finish input data transfer script
+Next, clone the .cime repository. This contains the machine settings for ctsm. (Fork of the settings by Petra Sieber? 
 
+```
+cd $HOME
+git clone https://github.com/Ivanderkelen/.cime
+```
+
+### 3. Running the compile script 
+Then, go back to the CTSM directory and run the compile script. This script includes all of the steps explained above: creates a case, sets it up, compiles it and submits it to the compute nodes. 
+
+```
+cd CTSM
+./compile_ctsm
+```
+
+Happy CLM'ing! 😄 
 
 # The ctsm_python_gallery from NCAR on Daint
 
