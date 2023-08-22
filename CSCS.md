@@ -33,7 +33,7 @@ eval `ssh-agent -s`
 ssh-add -t 1d ~/.ssh/cscs-key
 ```
 
-Then log onto ela, then daint;
+Then log onto ela, then daint:
 ```
 ssh -A -XY <CSCS username>@ela.cscs.ch
 ssh -XY daint
