@@ -17,8 +17,10 @@ Using multifactor authentication
 Instructions: 
 https://user.cscs.ch/access/auth/mfa/
 
-With Windows system, there are 2 ways to create the ssh keys: through the SSH service GUI, or through the command line: https://user.cscs.ch/access/auth/mfa/windows/
+<aside>
+💡 With Windows system, there are 2 ways to create the ssh keys: through the SSH service GUI, or through the command line: https://user.cscs.ch/access/auth/mfa/windows/
 The command line does not work, we recommend to install Windows Subsystem for Linux (WSL): Ubuntu. Request 'administrator access' to install Ubuntu, and to open 'Turn Windows features On Off' (activate Hyper-V, Virtual Machine Platform, Windows Subsystem for Linux)
+</aside>
 
 Go into your .ssh directory and clone the sshservice-cli
 ```
@@ -49,12 +51,6 @@ This page contains an overview of the most usefull commands when using spack on 
 For a more information, check the [Spack page of CSCS](https://user.cscs.ch/computing/compilation/spack/) and [official spack documentation](https://spack.readthedocs.io/en/latest/). 
 
 ## Installation and configuration (one time set-up)
-
-<aside>
-💡 This set up has not yet been tested from a clean start, so please feel free to add additional steps. If you run into problems, contact Inne
-
-</aside>
-
 To install spack, clone the github repository in your $HOME, issue the setup script and load the necessary modules
 
 ```bash
