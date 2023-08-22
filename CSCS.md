@@ -20,8 +20,10 @@ https://user.cscs.ch/access/auth/mfa/
 With Windows system, there are 2 ways to create the ssh keys: through the SSH service GUI, or through the command line: https://user.cscs.ch/access/auth/mfa/windows/
 The command line does not work, we recommend to install Windows Subsystem for Linux (WSL): Ubuntu. Request 'administrator access' to install Ubuntu, and to open 'Turn Windows features On Off' (activate Hyper-V, Virtual Machine Platform, Windows Subsystem for Linux)
 
-When you get a permission denied for the bash script to generate the key, issue the following: 
+Go into your .ssh directory and clone the sshservice-cli
 ```
+cd .ssh
+git clone https://github.com/eth-cscs/sshservice-cli.git
 chmod 700 -R sshservice-cli/
 ```
 
