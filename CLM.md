@@ -307,3 +307,93 @@ To do so, load the package by including `from ctsm_py.utils import *` at the top
 
 # Template notebooks for postprocessing
 See [here](https://github.com/Ivanderkelen/wiki_tryout/blob/main/analysing_clm/template_analysing_CLM.ipynb) for a Jupyter notebook template for analysing CLM output.
+
+
+# Running regional CTSM simulations
+
+Here, we describe the setup to prepare all the input (mesh files, surfacedata files and domain files) necessary for regional CTSM simulations, as described in [Regional CTSM simulations](https://gist.github.com/negin513/d71268419f808b91a82cde5530d390b1#file-regional_ctsm-md) 
+
+:exclamation at the time of writing, the tool used are still an open Pull Request (https://github.com/ESCOMP/CTSM/pull/1892). If you see this changed, please update this wiki. 
+
+
+## Setting up python environment necessary by ctsm tools
+
+This is a different environment than we installed for analyzing CTSM data. 
+
+We start by creating a new spack environment. 
+```
+cd ctsm_py
+pip install -e .
+```
+First, we start by creating a spack environment.
+
+load daint-{mc,gpu} and its related spack-config module
+```
+module load daint-mc spack-config
+. spack/share/spack/setup-env.sh
+```
+Create a folder to work in
+```
+mkdir ctsm_pylib
+cd ctsm_pylib
+```
+
+Create a file called `spack.yaml` with the following content: 
+```
+# spack.yaml
+spack:
+  specs: [python, geos, miniconda3]
+  view: true
+  concretizer:
+    unify: true
+  modules:
+    prefix_inspections:
+      lib64: [LD_LIBRARY_PATH]
+  packages:
+    python:
+      require: '@3.8:'
+```
+
+Install and activate the spack environment using the spack.yaml file (spack recognizes this file automatically). Note that the installation itself can take a couple of minutes. 
+
+```
+spack -e . concretize -f
+spack -e . install
+spack env activate .
+```
+For conda to take action, issue
+```
+conda init bash
+```
+Next, log out and in again on daint.
+
+```
+./py_env_create conda activate ctsm_pylib
+
+```
+
+
+Then, clone the ctsm from negin, checkout the correct branch and checkout the externals (at the time of writing the tool is still a pull request, but this should be replaced with the official source code once ingested)
+
+```
+git clone https://github.com/negin513/ctsm.git ctsm_mesh
+cd ctsm_mesh
+
+git checkout subset_mesh_dask
+./manage_externals/checkout_externals
+```
+
+Then, go to the python directory and use the script to install all necessary modules, using the script provided by NCAR.
+
+```
+./py_env_create conda activate ctsm_pylib
+```
+
+Run ./subset_data for the region of interest to create surface dataset, mesh files, and all the usermods necessary to run the regional case. In this example, the region of Kenya is used:
+```
+cd tools/site_and_regional
+./subset_data region --create-surface --create-mesh --create-user-mods --lat1 20 --lat2 55 --lon1 230 --lon2 300 --overwrite --verbose --outdir $SCRATCH --inputdata-dir $CESMDATAROOT/cesm_inputdata
+
+```
+Further information can be found here: https://gist.github.com/negin513/d71268419f808b91a82cde5530d390b1#file-regional_ctsm-md
+
