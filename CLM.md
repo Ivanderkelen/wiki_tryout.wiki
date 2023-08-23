@@ -13,6 +13,7 @@ More information and some useful links:
 1. [Installing and running CTSM with the NUOCP driver](#installing-and-running-ctsm-with-the-nuocp-driver)
 1. [The ctsm_python_gallery from NCAR on Daint](#the-ctsm_python_gallery-from-ncar-on-daint)
 1. [Template notebooks for postprocessing](#template-notebooks-for-postprocessing)
+1. [Running regional CTSM simulations](#running-regional-ctsm-simulations)
 
 #  A mini tutorial to run CLM5.0 on Piz Daint
 ❗ Note that this is a tutorial of the OLD version of CLM.
