@@ -388,6 +388,13 @@ cd tools/site_and_regional
 ./subset_data region --create-surface --create-mesh --create-user-mods --create-domain --lat1 20 --lat2 55 --lon1 230 --lon2 300 --overwrite --verbose --outdir $SCRATCH/mesh_kenya --inputdata-dir $CESMDATAROOT/cesm_inputdata
 
 ```
+If you want to see all options and how to use the script issue
+```
+./subset_data -h
+
+```
+
+
 Further information can be found here: https://gist.github.com/negin513/d71268419f808b91a82cde5530d390b1#file-regional_ctsm-md
 
 # Noteworthy CTSM updates
