@@ -378,7 +378,8 @@ git checkout subset_mesh_dask
 Then, go to the python directory and use the script to install all necessary modules, using the script provided by NCAR.
 
 ```
-./py_env_create conda activate ctsm_pylib
+./py_env_create
+conda activate ctsm_pylib
 ```
 
 Run ./subset_data for the region of interest to create surface dataset, mesh files, and all the usermods necessary to run the regional case. In this example, the region of Kenya is used:
