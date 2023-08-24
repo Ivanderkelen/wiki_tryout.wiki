@@ -14,6 +14,7 @@ More information and some useful links:
 1. [The ctsm_python_gallery from NCAR on Daint](#the-ctsm_python_gallery-from-ncar-on-daint)
 1. [Template notebooks for postprocessing](#template-notebooks-for-postprocessing)
 1. [Running regional CTSM simulations](#running-regional-ctsm-simulations)
+1. [Noteworthy CTSM updates](#noteworthy-ctsm-updates)
 
 #  A mini tutorial to run CLM5.0 on Piz Daint
 ❗ Note that this is a tutorial of the OLD version of CLM.
@@ -398,3 +399,6 @@ cd tools/site_and_regional
 ```
 Further information can be found here: https://gist.github.com/negin513/d71268419f808b91a82cde5530d390b1#file-regional_ctsm-md
 
+# Noteworthy CTSM updates
+
+- The [updated surface roughness parametrization](https://gmd.copernicus.org/articles/15/2365/2022/) of Ronny Meier is now officially part of the source code! Running a simulation with it might require some user interventions, more info here: https://groups.google.com/a/ucar.edu/g/ctsm-dev/c/kdcYx2103gA/m/GUKFdOO5AAAJ
