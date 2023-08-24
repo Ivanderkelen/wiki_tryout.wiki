@@ -322,11 +322,7 @@ Here, we describe the setup to prepare all the input (mesh files, surfacedata fi
 
 This is a different environment than we installed for analyzing CTSM data. 
 
-We start by creating a new spack environment. 
-```
-cd ctsm_py
-pip install -e .
-```
+
 First, we start by creating a spack environment.
 
 load daint-{mc,gpu} and its related spack-config module
