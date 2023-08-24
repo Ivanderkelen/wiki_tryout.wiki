@@ -365,12 +365,6 @@ conda init bash
 ```
 Next, log out and in again on daint.
 
-```
-./py_env_create conda activate ctsm_pylib
-
-```
-
-
 Then, clone the ctsm from negin, checkout the correct branch and checkout the externals (at the time of writing the tool is still a pull request, but this should be replaced with the official source code once ingested)
 
 ```
