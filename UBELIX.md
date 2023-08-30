@@ -1,12 +1,8 @@
 # Contents
 
-1. [Jupyter](#Jupyter)
+1. [JupyterLab](#JupyterLab)
 
-# Jupyter 
-
-1. [Set up](#Set up)
-
-# Set up
+# JupyterLab 
 
 1. You need to setup SSH with port forwarding, otherwise you cannot start a JupyterLab
 
