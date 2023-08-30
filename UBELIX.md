@@ -1,6 +1,6 @@
 Here you find more info on UBELIX
 
-# Contents
+# Jupyter 
 
 1. [Topic 1](#Topic-1)
 2. [...](#...)
