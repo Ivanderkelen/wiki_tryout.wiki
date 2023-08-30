@@ -2,6 +2,9 @@ Here you find more info on UBELIX
 
 # Jupyter 
 
+1. [Set up](#Set up)
+
+# Set up
 
 1. You need to setup SSH with port forwarding, otherwise you cannot start a JupyterLab
 
