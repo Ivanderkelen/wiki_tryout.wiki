@@ -382,7 +382,7 @@ Then, use the script to install all necessary modules, using the script provided
 conda activate ctsm_pylib
 ```
 
-Run ./subset_data for the region of interest to create surface dataset, mesh files, and all the usermods necessary to run the regional case. In this example, the region of Kenya is used. The output will be saved on SCRATCH, and modify $CESMDATAROOT to point to your cesm_inputdata (if these are not downloaded yet, refer to: https://github.com/Ivanderkelen/wiki_tryout/wiki/CLM#a-mini-tutorial-to-run-clm50-on-piz-daint) 
+Run ./subset_data for the region of interest to create surface dataset, mesh files, and all the usermods necessary to run the regional case. In this example, the region of Kenya is used. The output will be saved on SCRATCH, and set $CESMDATAROOT to point to /project/s1207/cesm_inputdata
 ```
 cd tools/site_and_regional
 ./subset_data region --create-surface --create-mesh --create-user-mods --create-domain --lat1 20 --lat2 55 --lon1 230 --lon2 300 --overwrite --verbose --outdir $SCRATCH/mesh_kenya --inputdata-dir $CESMDATAROOT/cesm_inputdata
