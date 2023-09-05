@@ -375,7 +375,7 @@ git checkout subset_mesh_dask
 ./manage_externals/checkout_externals
 ```
 
-Then, go to the python directory and use the script to install all necessary modules, using the script provided by NCAR.
+Then, use the script to install all necessary modules, using the script provided by NCAR.
 
 ```
 ./py_env_create
