@@ -398,6 +398,12 @@ If you want to see all options and how to use the script issue
 
 Further information can be found here: https://gist.github.com/negin513/d71268419f808b91a82cde5530d390b1#file-regional_ctsm-md
 
+To deactivate conda environment
+```
+conda deactivate
+
+```
+
 # Noteworthy CTSM updates
 
 - The [updated surface roughness parametrization](https://gmd.copernicus.org/articles/15/2365/2022/) of Ronny Meier is now officially part of the source code! Running a simulation with it might require some user interventions, more info here: https://groups.google.com/a/ucar.edu/g/ctsm-dev/c/kdcYx2103gA/m/GUKFdOO5AAAJ
