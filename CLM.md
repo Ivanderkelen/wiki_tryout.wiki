@@ -393,6 +393,7 @@ If you want to see all options and how to use the script issue
 ./subset_data -h
 ```
 
+In the output directory (here $SCRATCH/mesh_kenya), you can find the generated input files: surface data and domain, as well as a directory called 'user_mods'. The scripts in user_mods can help setup the new case in the CTSM/compile_ctsm.sh (see section )
 
 Further information can be found here: https://gist.github.com/negin513/d71268419f808b91a82cde5530d390b1#file-regional_ctsm-md
 
