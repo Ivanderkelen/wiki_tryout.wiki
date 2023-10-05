@@ -66,7 +66,6 @@ CSCS provide on PizDaint via `spack-config` module a set of spack **configurati
 Then, you can specify your default installation directory
 
 ```bash
-mkdir .spack
 cd .spack/
 ```
 
