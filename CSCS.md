@@ -64,7 +64,8 @@ module load daint-gpu spack-config
 CSCS provide on PizDaint via `spack-config` module a set of spack **configurations**, i.e. a set of preset configurations allowing a spack instance to know what is already available on the system (e.g. compilers and packages, like cray-mpich).
 
 Then, you can specify your default installation directory
-Note, In your home folder, there existed spack and .spack, it the later doesn't existed, you should create it.
+Note, In your home folder, there should exist spack and .spack, it the later doesn't existed, you should create it.
+
 ```bash
 cd .spack/
 ```
