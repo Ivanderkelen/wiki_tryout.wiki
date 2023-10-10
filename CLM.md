@@ -247,7 +247,7 @@ Add the ESMF path into your .bashrc as follows: `export ESMF_PATH=<insert ESMF p
 ### 2. Cloning CTSM and one time setup
 
 
-Here we start from Petra Siebers version, but you can also clone from the official CTSM repo. 
+Here we clone from the official CTSM repo. 
 
 ```
 git clone git@github.com:ESCOMP/CTSM.git CTSM (or git clone https://github.com/ESCOMP/CTSM.git CTSM)
