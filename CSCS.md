@@ -56,7 +56,7 @@ For a more information, check the [Spack page of CSCS](https://user.cscs.ch/comp
 To install spack, clone the github repository in your $HOME, issue the setup script and load the necessary modules
 
 ```bash
-git clone https://github.com/spack/spack.git
+git clone --branch v0.20.0 https://github.com/spack/spack.git   ## pay attention to the version of spack
 . spack/share/spack/setup-env.sh
 module load daint-gpu spack-config
 ```
