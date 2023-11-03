@@ -6,7 +6,7 @@
 
 1. You need to setup SSH with port forwarding, otherwise you cannot start a JupyterLab
 
-ssh -L 15051:localhost:15051 <user>@submit03.unibe.ch
+ssh -L 15051:localhost:15051 username@submit03.unibe.ch
 
 2. Launch the JupyterLab Server with Anaconda3 requirement
 
