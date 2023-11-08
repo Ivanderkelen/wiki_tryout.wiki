@@ -229,7 +229,7 @@ Create the python environment and activate it
 python -m venv env_ctsm_py
 source env_ctsm_py/bin/activate
 ```
-
+Make sure you use a python version > 3.3. If not then first to spack install python@3.10.10 and then python3 -m venv env_ctsm_py. Otherwise, you will get the message that there is no package called "venv". 
 Install the Python packages you need using pip. Here you can add whatever modules you'll need. Below you find a list of modules that are frequently used when analysing netcdfs
 
 ```
