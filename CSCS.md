@@ -216,6 +216,30 @@ spack:
 ```
 The geos package is necessary for cartopy to work. 
 
+Alternatively, if issues with geos persist (e.g. when not right version is called on when trying to pip install cartopy) then use this: 
+
+```
+# spack.yaml
+spack:
+  view: true
+  concretizer:
+    unify: true
+  specs:
+  - geos
+  - python
+  packages:
+    geos:
+      require: "@3.3.3:"
+    python:
+      require: "@3.8:"
+  # this is needed to make python able to find GEOS at runtime
+  modules:
+    prefix_inspections:
+      lib64: [LD_LIBRARY_PATH]
+
+```
+
+
 Install and activate the spack environment using the spack.yaml file (spack recognizes this file automatically). Note that the installation itself can take a couple of minutes. 
 
 ```
